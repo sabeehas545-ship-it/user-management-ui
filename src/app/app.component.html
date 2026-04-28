@@ -1,0 +1,35 @@
+<div class="container">
+  <h1>User Management System</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Note</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (user of userService.users(); track user.id) {
+        <tr>
+          <td>{{ user.name }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.note }}</td>
+          <td>
+            <button (click)="editUser(user)">Edit</button>
+            <button (click)="deleteUser(user.id!)">Delete</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <div class="form-container">
+    <h3>{{ currentUser.id ? 'Edit' : 'Create' }} User</h3>
+    <input [(ngModel)]="currentUser.name" placeholder="Name">
+    <input [(ngModel)]="currentUser.email" placeholder="Email">
+    <textarea [(ngModel)]="currentUser.note" placeholder="Add a note..."></textarea>
+    <button (click)="submit()">Submit</button>
+  </div>
+</div>
